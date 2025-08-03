@@ -1,592 +1,597 @@
-# Product Requirements Document (PRD)
-## 智慧化服務監控管理平台 (Service Monitoring Management Platform)
+# 產品需求文件 (PRD)
+## 智慧化服務監控管理平台
 
-**Document Version:** 1.0  
-**Date:** August 3, 2024  
-**Product Manager:** [To be assigned]  
-**Stakeholders:** IT Operations, Development Teams, Business Management
-
----
-
-## 1. Executive Summary
-
-### 1.1 Product Vision
-Create an enterprise-grade, intelligent service monitoring management platform that provides comprehensive visibility into complex IT infrastructure, enabling proactive issue detection, rapid incident response, and data-driven operational decisions.
-
-### 1.2 Business Opportunity
-Organizations struggle with fragmented monitoring tools, delayed incident detection, and lack of comprehensive service visibility. This platform addresses the critical need for unified, scalable monitoring that can handle 500+ nodes while providing intuitive visualization and automated management.
-
-### 1.3 Key Success Metrics
-- **Operational Efficiency**: 50% reduction in fault detection time
-- **System Reliability**: 99.9% platform availability
-- **User Adoption**: 90%+ user satisfaction rate
-- **Scale**: Support for 500+ monitoring nodes
-- **Performance**: Sub-second query response time
+**文件版本：** 2.0  
+**建立日期：** 2024年8月3日  
+**產品經理：** [待指派]  
+**利害關係人：** IT營運部門、開發團隊、業務管理層
 
 ---
 
-## 2. Product Overview and Vision
+## 1. 執行摘要
 
-### 2.1 Product Mission
-Empower IT operations teams with intelligent, scalable monitoring that transforms complex infrastructure data into actionable insights through advanced visualization and automated management.
+### 1.1 產品願景
+建立企業級智慧化服務監控管理平台，提供複雜IT基礎設施的全面可視性，實現主動式問題檢測、快速事件回應，以及數據驅動的營運決策。
 
-### 2.2 Core Value Propositions
-1. **Unified Monitoring**: Single platform for all infrastructure components
-2. **Intelligent Visualization**: Custom, editable diagrams and dashboards
-3. **Automated Management**: Self-healing and predictive maintenance
-4. **Scalable Architecture**: Enterprise-grade distributed design
-5. **Flexible Integration**: Support for multiple data sources and protocols
+### 1.2 商業機會
+企業面臨監控工具分散、事件檢測延遲、缺乏全面服務可視性等挑戰。本平台解決統一、可擴展監控的關鍵需求，可支援500+節點規模，並提供直觀的視覺化和自動化管理。
 
-### 2.3 Product Scope
-- **In Scope**: Service monitoring, data visualization, alerting, user management, automated operations
-- **Out of Scope**: Infrastructure provisioning, application development tools, end-user monitoring
-
----
-
-## 3. User Personas and Use Cases
-
-### 3.1 Primary Personas
-
-#### 3.1.1 IT Operations Manager (Primary)
-- **Role**: Oversees IT infrastructure and service reliability
-- **Goals**: Maintain high availability, reduce downtime, optimize resource usage
-- **Pain Points**: Fragmented monitoring tools, delayed incident response, lack of comprehensive visibility
-- **Key Features**: Executive dashboards, service health overview, trend analysis
-
-#### 3.1.2 Systems Administrator (Primary)
-- **Role**: Manages day-to-day infrastructure operations
-- **Goals**: Quick problem resolution, efficient system maintenance, proactive monitoring
-- **Pain Points**: Tool switching, complex troubleshooting, manual processes
-- **Key Features**: Detailed monitoring views, custom dashboards, automated alerts
-
-#### 3.1.3 Network Engineer (Secondary)
-- **Role**: Maintains network infrastructure and connectivity
-- **Goals**: Network performance optimization, connectivity troubleshooting
-- **Pain Points**: Limited network topology visibility, complex configuration management
-- **Key Features**: Network topology visualization, port-level monitoring, SNMP integration
-
-#### 3.1.4 Healthcare IT Specialist (Secondary)
-- **Role**: Maintains healthcare information systems (HIS)
-- **Goals**: Ensure critical healthcare system availability, regulatory compliance
-- **Pain Points**: Complex healthcare system dependencies, critical uptime requirements
-- **Key Features**: Healthcare system templates, compliance reporting, specialized visualizations
-
-### 3.2 Use Cases
-
-#### 3.2.1 Service Health Monitoring
-- **Actor**: IT Operations Manager
-- **Goal**: Monitor overall service health across the organization
-- **Scenario**: Manager needs real-time visibility into service status, performance trends, and potential issues
-- **Success Criteria**: Clear service health indicators, automated alerting, trend analysis
-
-#### 3.2.2 Incident Investigation
-- **Actor**: Systems Administrator
-- **Goal**: Quickly identify and resolve system issues
-- **Scenario**: System alert received, need to drill down to root cause and impact analysis
-- **Success Criteria**: Rapid problem identification, clear dependency mapping, resolution tracking
-
-#### 3.2.3 Custom Dashboard Creation
-- **Actor**: Systems Administrator
-- **Goal**: Create specialized monitoring views for specific services or teams
-- **Scenario**: Need custom visualization for new application deployment or specific monitoring requirements
-- **Success Criteria**: Intuitive dashboard builder, flexible widget options, easy sharing
-
-#### 3.2.4 Network Topology Management
-- **Actor**: Network Engineer
-- **Goal**: Visualize and manage network infrastructure
-- **Scenario**: Plan network changes, troubleshoot connectivity issues, monitor port status
-- **Success Criteria**: Accurate topology representation, real-time status updates, edit capabilities
+### 1.3 關鍵成功指標
+- **營運效率**：故障檢測時間減少50%
+- **系統可靠性**：平台可用性達99.9%
+- **用戶採用率**：用戶滿意度90%以上
+- **擴展規模**：支援500+監控節點
+- **效能表現**：亞秒級查詢回應時間
 
 ---
 
-## 4. Functional Requirements
+## 2. 產品概述與願景
 
-### 4.1 Core Platform Features
+### 2.1 產品使命
+賦能IT營運團隊，透過智慧化、可擴展的監控系統，將複雜的基礎設施數據轉化為可行動的洞察，並提供先進的視覺化和自動化管理能力。
 
-#### 4.1.1 Service-Oriented Monitoring Architecture
-**Priority**: Critical
-**Description**: Multi-layered service monitoring with automatic health calculation
+### 2.2 核心價值主張
+1. **統一監控**：單一平台管理所有基礎設施組件
+2. **智慧視覺化**：自定義、可編輯的圖表和儀表板
+3. **自動化管理**：自我修復和預測性維護
+4. **可擴展架構**：企業級分散式設計
+5. **靈活整合**：支援多種數據源和協議
 
-**Requirements**:
-- Support custom service monitoring units with configurable components
-- Enable parent-child relationships between services and components
-- Implement dependency relationship configuration and visualization
-- Automatic health score calculation based on component status weighting
-- Support for 500+ monitoring nodes in distributed deployment
-
-**Acceptance Criteria**:
-- Users can define services with multiple component types (hosts, switches, applications)
-- System automatically calculates service health based on component status
-- Dependency relationships are visually represented in topology views
-- Platform supports horizontal scaling to 500+ nodes
-
-#### 4.1.2 Data Integration and Collection Engine
-**Priority**: Critical
-**Description**: Unified data collection from multiple sources with standardization
-
-**Requirements**:
-- Multi-source data support: Prometheus/VictoriaMetrics, Syslog/ClickHouse, HIS APIs, SNMP
-- Automatic and scheduled data collection capabilities
-- Unified data transformation and standardization (timestamp, index, source, sourcetype, host)
-- Real-time and batch processing modes
-- Data quality validation and error handling
-
-**Acceptance Criteria**:
-- Platform ingests data from all specified source types
-- All data follows unified indexing standard (Splunk-style)
-- Data collection operates reliably with configurable schedules
-- Failed data collection attempts are logged and retried
-
-#### 4.1.3 Advanced Visualization System
-**Priority**: Critical
-**Description**: JSON-driven, customizable visualization with multiple rendering engines
-
-**Requirements**:
-- JSON configuration-driven widget system with import/export/sharing
-- Drag-and-drop dashboard builder with real-time preview
-- Multiple visualization types:
-  - Industrial process diagrams (P&ID style) with 5+ connection points
-  - Port-level network topology with precise connection editing
-  - System service architecture diagrams for HIS/IT systems
-  - Custom ECharts charts with full configuration options
-- Multi-level zoom with intelligent detail display
-- Real-time status updates with color-coded indicators
-- Visual-to-data mapping configuration interface
-
-**Acceptance Criteria**:
-- Users can create custom dashboards without technical knowledge
-- All widget configurations are exportable as JSON
-- Visualizations update in real-time with sub-5-second latency
-- Complex topology diagrams (100+ nodes) load within 5 seconds
-
-### 4.2 Advanced Features
-
-#### 4.2.1 Intelligent Storage Management
-**Priority**: High
-**Description**: Configurable hot/warm/cold data tiering with automatic lifecycle management
-
-**Requirements**:
-- Configurable storage tiers with custom retention periods
-- Automatic data migration based on age and access patterns
-- Storage path configuration for different tiers
-- Compression and archival capabilities for cold data
-- Storage usage monitoring and optimization recommendations
-
-**Acceptance Criteria**:
-- Data automatically migrates between tiers based on configured policies
-- Storage costs are optimized through intelligent tiering
-- Users can configure retention periods per data type
-- Storage usage is monitored and reported
-
-#### 4.2.2 Visual Editor Suite
-**Priority**: High
-**Description**: WYSIWYG editors for creating custom visualizations
-
-**Requirements**:
-- Industrial Process Editor: Equipment library, connection point editing, data binding
-- Network Topology Editor: Device templates, port-to-port connections, auto-layout
-- System Service Editor: IT component library, real-time metrics integration, HIS templates
-- ECharts Chart Builder: Visual query builder, style customization, template library
-- JSON configuration generation and version control
-
-**Acceptance Criteria**:
-- Non-technical users can create complex visualizations
-- All editors generate valid JSON configurations
-- Real-time preview during editing process
-- Created visualizations can be saved as reusable templates
-
-#### 4.2.3 Alerting and Event Management
-**Priority**: High
-**Description**: Multi-criteria alerting with intelligent notification routing
-
-**Requirements**:
-- Multi-metric alert conditions with logical operators
-- Multiple notification channels: Email, Slack, Webhook, SMS
-- Alert suppression strategies and duplicate event merging
-- Escalation policies with time-based routing
-- Alert correlation and root cause analysis
-
-**Acceptance Criteria**:
-- Alerts are delivered within 30 seconds of threshold breach
-- False positive rate is minimized through intelligent correlation
-- Users can customize notification preferences
-- Alert history and trends are tracked for analysis
-
-### 4.3 Management and Administration
-
-#### 4.3.1 Centralized Node Management
-**Priority**: Critical
-**Description**: Unified management of distributed monitoring infrastructure
-
-**Requirements**:
-- Automatic node discovery and registration
-- Group-based configuration management with inheritance
-- Batch operations for configuration deployment
-- Node health monitoring with automatic failover
-- Rolling updates with progress monitoring
-- Security management with automatic certificate rotation
-
-**Acceptance Criteria**:
-- New nodes are automatically discovered and registered
-- Configuration changes can be deployed to node groups
-- Node failures are detected and handled automatically
-- All communications are encrypted with auto-rotating certificates
-
-#### 4.3.2 User Management and Access Control
-**Priority**: High
-**Description**: Fine-grained permission system with multiple authentication methods
-
-**Requirements**:
-- Multiple authentication methods: Local accounts, LDAP, OAuth2
-- Service and node-level access control
-- Role-based permission management
-- Index-based data access restrictions
-- Audit logging for all administrative actions
-
-**Acceptance Criteria**:
-- Users can only access authorized data and functions
-- Permission changes take effect immediately
-- All access attempts are logged for compliance
-- Integration with existing enterprise authentication systems
+### 2.3 產品範圍
+- **包含範圍**：服務監控、數據視覺化、告警管理、用戶管理、自動化營運
+- **排除範圍**：基礎設施佈建、應用程式開發工具、終端用戶監控
 
 ---
 
-## 5. Non-Functional Requirements
+## 3. 用戶角色與使用情境
 
-### 5.1 Performance Requirements
-- **Query Response Time**: Sub-second response for complex queries across distributed data
-- **Data Processing**: 10TB/day data ingestion and processing capability
-- **Concurrent Users**: Support for 100+ concurrent users
-- **Dashboard Loading**: Complex visualizations load within 5 seconds
-- **Real-time Updates**: Sub-5-second latency for status updates
+### 3.1 主要用戶角色
 
-### 5.2 Scalability Requirements
-- **Node Support**: Horizontal scaling to 500+ monitoring nodes
-- **Data Retention**: 90+ days of historical data with configurable policies
-- **Auto-scaling**: Automatic resource scaling based on load
-- **Multi-datacenter**: Support for geographically distributed deployments
+#### 3.1.1 IT營運經理（主要）
+- **角色**：監督IT基礎設施和服務可靠性
+- **目標**：維持高可用性、減少停機時間、優化資源使用
+- **痛點**：監控工具分散、事件回應延遲、缺乏全面可視性
+- **關鍵功能**：高階儀表板、服務健康概覽、趨勢分析
 
-### 5.3 Reliability Requirements
-- **System Availability**: 99.9% uptime SLA
-- **Data Durability**: 99.999% data retention guarantee
-- **Fault Tolerance**: Automatic failover with <1 minute recovery time
-- **Backup and Recovery**: Automated backup with 4-hour RPO, 1-hour RTO
+#### 3.1.2 系統管理員（主要）
+- **角色**：管理日常基礎設施營運
+- **目標**：快速問題解決、高效系統維護、主動監控
+- **痛點**：工具切換頻繁、故障排除複雜、手動流程過多
+- **關鍵功能**：詳細監控視圖、自定義儀表板、自動化告警
 
-### 5.4 Security Requirements
-- **Data Encryption**: TLS 1.3 for all communications, AES-256 for data at rest
-- **Authentication**: Multi-factor authentication support
-- **Authorization**: Fine-grained access control with audit trails
-- **Compliance**: Support for security compliance frameworks (SOC 2, ISO 27001)
+#### 3.1.3 網路工程師（次要）
+- **角色**：維護網路基礎設施和連線
+- **目標**：網路效能優化、連線故障排除
+- **痛點**：網路拓撲可視性有限、配置管理複雜
+- **關鍵功能**：網路拓撲視覺化、連接埠級監控、SNMP整合
 
-### 5.5 Usability Requirements
-- **Interface**: Intuitive web-based interface requiring minimal training
-- **Accessibility**: WCAG 2.1 AA compliance for accessibility
-- **Mobile Support**: Responsive design for tablet and mobile access
-- **Documentation**: Comprehensive user guides and API documentation
+#### 3.1.4 醫療IT專家（次要）
+- **角色**：維護醫療資訊系統（HIS）
+- **目標**：確保關鍵醫療系統可用性、法規合規
+- **痛點**：醫療系統依賴關係複雜、關鍵正常運行時間要求
+- **關鍵功能**：醫療系統範本、合規報告、專業視覺化
 
----
+### 3.2 主要使用情境
 
-## 6. User Experience Requirements
+#### 3.2.1 服務健康監控
+- **參與者**：IT營運經理
+- **目標**：監控整個組織的服務健康狀況
+- **情境**：經理需要即時了解服務狀態、效能趨勢和潛在問題
+- **成功標準**：清晰的服務健康指標、自動化告警、趨勢分析
 
-### 6.1 Interface Design Principles
-- **Clarity**: Clean, uncluttered interface with clear visual hierarchy
-- **Consistency**: Consistent design patterns across all modules
-- **Efficiency**: Minimize clicks to complete common tasks
-- **Feedback**: Clear confirmation and error messages
-- **Flexibility**: Customizable interface to match user preferences
+#### 3.2.2 事件調查
+- **參與者**：系統管理員
+- **目標**：快速識別和解決系統問題
+- **情境**：收到系統告警，需要深入分析根本原因和影響範圍
+- **成功標準**：快速問題識別、清晰的依賴關係映射、解決方案追蹤
 
-### 6.2 Key User Journeys
+#### 3.2.3 自定義儀表板建立
+- **參與者**：系統管理員
+- **目標**：為特定服務或團隊建立專業監控視圖
+- **情境**：需要為新應用部署或特定監控需求建立自定義視覺化
+- **成功標準**：直觀的儀表板建立器、靈活的組件選項、便於分享
 
-#### 6.2.1 Dashboard Creation Journey
-1. User selects "Create Dashboard" from main menu
-2. System presents widget gallery with categories
-3. User drags widgets to canvas with real-time preview
-4. User configures data sources through visual mapper
-5. User saves dashboard with sharing options
-6. Dashboard is immediately available to authorized users
-
-#### 6.2.2 Incident Response Journey
-1. System detects anomaly and triggers alert
-2. User receives notification through preferred channel
-3. User clicks alert link to open relevant dashboard
-4. System highlights affected services and dependencies
-5. User investigates using drill-down capabilities
-6. User documents resolution and marks incident closed
-
-### 6.3 Responsive Design Requirements
-- **Desktop**: Full-featured interface optimized for large screens
-- **Tablet**: Touch-optimized interface with key functionality
-- **Mobile**: Essential monitoring and alert management capabilities
+#### 3.2.4 網路拓撲管理
+- **參與者**：網路工程師
+- **目標**：視覺化和管理網路基礎設施
+- **情境**：規劃網路變更、故障排除連線問題、監控連接埠狀態
+- **成功標準**：準確的拓撲表示、即時狀態更新、編輯能力
 
 ---
 
-## 7. Technical Requirements and Architecture
+## 4. 功能需求
 
-### 7.1 Architecture Overview
-**Pattern**: Distributed cloud-native architecture (Splunk-style) with centralized management
+### 4.1 核心平台功能
 
-### 7.2 Core Components
+#### 4.1.1 服務導向監控架構
+**優先級**：關鍵
+**描述**：多層次服務監控，具備自動健康度計算功能
 
-#### 7.2.1 Search Head Nodes
-- **Technology**: Rails 8 Application Server with Hotwire
-- **Responsibility**: User interface, query coordination, result aggregation
-- **Deployment**: 2-3 instances with load balancing
-- **Resources**: 4 CPU, 8GB RAM, 100GB SSD per instance
+**需求**：
+- 支援自定義服務監控單元，可配置多種組件類型
+- 實現服務與組件間的父子關係
+- 配置和視覺化依賴關係
+- 基於組件狀態權重的自動健康度計算
+- 支援分散式部署中的500+監控節點
 
-#### 7.2.2 Indexer Nodes
-- **Technology**: VictoriaMetrics + ClickHouse Cluster
-- **Responsibility**: Data storage, indexing, and query processing
-- **Deployment**: 3-6 instances with sharding
-- **Resources**: 8 CPU, 32GB RAM, 1TB SSD + 5TB HDD per instance
+**驗收標準**：
+- 用戶可定義包含多種組件類型的服務（主機、交換機、應用程式）
+- 系統根據組件狀態自動計算服務健康度
+- 依賴關係在拓撲視圖中清晰呈現
+- 平台支援水平擴展至500+節點
 
-#### 7.2.3 Heavy Forwarder Nodes
-- **Technology**: Kafka + Stream Processing Services
-- **Responsibility**: Complex data processing and transformation
-- **Deployment**: 2-4 instances
-- **Resources**: 4 CPU, 16GB RAM, 200GB SSD per instance
+#### 4.1.2 數據整合與收集引擎
+**優先級**：關鍵
+**描述**：統一多數據源收集，具備標準化處理能力
 
-#### 7.2.4 Universal Forwarder Nodes
-- **Technology**: Fluent Bit + Node Exporter + Telegraf
-- **Responsibility**: Lightweight data collection
-- **Deployment**: DaemonSet (one per monitored node)
-- **Resources**: 0.5 CPU, 1GB RAM, 10GB storage per instance
+**需求**：
+- 多數據源支援：Prometheus/VictoriaMetrics、Syslog/ClickHouse、HIS APIs、SNMP
+- 自動化和排程數據收集能力
+- 統一數據轉換和標準化（timestamp、index、source、sourcetype、host）
+- 即時和批次處理模式
+- 數據品質驗證和錯誤處理
 
-### 7.3 Data Architecture
-- **Time Series Data**: VictoriaMetrics with automatic sharding
-- **Log Data**: ClickHouse with distributed tables and replicas
-- **Configuration Data**: PostgreSQL with Rails Active Record
-- **Cache Layer**: Redis for sessions and query caching
-- **Message Queue**: Kafka for reliable data streaming
+**驗收標準**：
+- 平台可接收所有指定類型的數據源
+- 所有數據遵循統一索引標準（Splunk風格）
+- 數據收集可靠運行，支援可配置排程
+- 失敗的數據收集嘗試會被記錄並重試
 
-### 7.4 Integration Requirements
-- **APIs**: RESTful APIs with OpenAPI documentation
-- **Protocols**: HTTP/HTTPS, gRPC, Kafka Protocol, SNMP
-- **Data Formats**: JSON, Prometheus exposition format, Syslog
-- **Authentication**: JWT tokens with automatic rotation
+#### 4.1.3 先進視覺化系統
+**優先級**：關鍵
+**描述**：JSON驅動的可自定義視覺化，支援多種渲染引擎
 
----
+**需求**：
+- JSON配置驅動的組件系統，支援匯入/匯出/分享
+- 拖拉式儀表板建立器，具備即時預覽功能
+- 多種視覺化類型：
+  - 工業流程圖（P&ID風格），支援5+連接點
+  - 連接埠級網路拓撲，精確連接編輯
+  - HIS/IT系統的系統服務架構圖
+  - 完全可配置的自定義ECharts圖表
+- 多層級縮放，智能細節顯示
+- 即時狀態更新，彩色編碼指示器
+- 視覺到數據的映射配置介面
 
-## 8. Success Metrics and KPIs
+**驗收標準**：
+- 用戶無需技術知識即可建立自定義儀表板
+- 所有組件配置可匯出為JSON
+- 視覺化在5秒內即時更新
+- 複雜拓撲圖（100+節點）在5秒內載入
 
-### 8.1 Technical KPIs
-- **System Performance**: 99.9% availability, <1s query response time
-- **Data Processing**: 10TB/day throughput with <5s latency
-- **Scalability**: Support 500+ nodes with linear performance scaling
-- **Resource Efficiency**: <10% CPU/memory overhead per monitored node
+### 4.2 進階功能
 
-### 8.2 Business KPIs
-- **Operational Efficiency**: 50% reduction in MTTR (Mean Time To Recovery)
-- **Cost Savings**: 30% reduction in operational overhead
-- **User Satisfaction**: 90%+ user satisfaction in quarterly surveys
-- **Adoption Rate**: 100% coverage of critical services within 6 months
+#### 4.2.1 智能存儲管理
+**優先級**：高
+**描述**：可配置的熱/溫/冷數據分層，具備自動生命週期管理
 
-### 8.3 Product KPIs
-- **Feature Utilization**: 80%+ users actively use custom dashboards
-- **Data Quality**: 99.9% data ingestion success rate
-- **Alert Effectiveness**: <5% false positive rate for critical alerts
-- **Time to Value**: New users productive within 2 hours
+**需求**：
+- 可配置的存儲層級，自定義保留期間
+- 基於數據年齡和存取模式的自動遷移
+- 不同層級的存儲路徑配置
+- 冷數據的壓縮和歸檔能力
+- 存儲使用監控和優化建議
 
----
+**驗收標準**：
+- 數據根據配置策略自動在層級間遷移
+- 透過智能分層優化存儲成本
+- 用戶可按數據類型配置保留期間
+- 存儲使用情況被監控和報告
 
-## 9. Release Planning and Milestones
+#### 4.2.2 視覺化編輯器套件
+**優先級**：高
+**描述**：所見即所得編輯器，用於建立自定義視覺化
 
-### 9.1 Phase 1: Foundation and Core Management (Months 1-3)
-**Objective**: Establish basic distributed architecture with centralized management
+**需求**：
+- 工業流程編輯器：設備庫、連接點編輯、數據綁定
+- 網路拓撲編輯器：設備範本、連接埠到連接埠連接、自動布局
+- 系統服務編輯器：IT組件庫、即時指標整合、HIS範本
+- ECharts圖表建立器：視覺化查詢建立器、樣式自定義、範本庫
+- JSON配置生成和版本控制
 
-**Key Features**:
-- Universal Forwarder deployment with basic data collection
-- Basic Indexer cluster with VictoriaMetrics + ClickHouse
-- Search Head with Rails 8 foundation and Indexer integration
-- Node registration and authentication system
-- Indexer Management API with health monitoring
-- TLS encryption and certificate management
-- Basic ECharts charts and simple service monitoring
+**驗收標準**：
+- 非技術用戶可建立複雜視覺化
+- 所有編輯器生成有效的JSON配置
+- 編輯過程中提供即時預覽
+- 建立的視覺化可保存為可重用範本
 
-**Success Criteria**:
-- 50+ nodes successfully monitored
-- Basic dashboards functional
-- All components communicating securely
+#### 4.2.3 告警與事件管理
+**優先級**：高
+**描述**：多準則告警，具備智能通知路由
 
-### 9.2 Phase 2: Centralized Management and Visualization (Months 4-6)
-**Objective**: Implement comprehensive node management and basic visualization tools
+**需求**：
+- 支援邏輯運算子的多指標告警條件
+- 多種通知通道：Email、Slack、Webhook、SMS
+- 告警抑制策略和重複事件合併
+- 基於時間的升級策略
+- 告警關聯和根本原因分析
 
-**Key Features**:
-- Heavy Forwarder nodes with Kafka processing
-- Indexer cluster scaling with sharding and replication
-- Central management console with node configuration
-- Group-based management with environment/geographic grouping
-- JSON-driven rendering engine for widgets
-- Basic D3.js industrial diagrams and ECharts customization
-- Storage management API with lifecycle policies
+**驗收標準**：
+- 告警在30秒內送達
+- 透過智能關聯最小化誤報率
+- 用戶可自定義通知偏好
+- 告警歷史和趨勢被追蹤分析
 
-**Success Criteria**:
-- 200+ nodes under centralized management
-- Custom dashboards created by end users
-- Automated storage tiering operational
+### 4.3 管理與維運
 
-### 9.3 Phase 3: Advanced Management and Visual Editors (Months 7-9)
-**Objective**: Advanced configuration management and sophisticated visualization tools
+#### 4.3.1 中央化節點管理
+**優先級**：關鍵
+**描述**：分散式監控基礎設施的統一管理，具備企業級Indexer管理能力
 
-**Key Features**:
-- Multi-level configuration inheritance and version control
-- Batch operations with rolling updates
-- Automated health monitoring and alerting
-- Query coordination across distributed Search Heads
-- Intelligent fault recovery system (L1-L4 recovery levels)
-- Complete JSON configuration system with templates
-- Visual editors for industrial processes and network topology
-- System service editor with HIS templates
-- Advanced data source mapping interface
+**需求**：
+- 自動節點發現和註冊
+- 基於群組的配置管理，支援繼承
+- 配置部署的批次操作
+- **【核心新增】Indexer管理API**：完整的RESTful API管理Indexer集群
+  - 存儲配置管理：動態冷熱數據分層策略
+  - 集群狀態監控：即時健康檢查與拓撲管理
+  - 索引生命週期管理：自動優化與輪轉
+  - 效能監控與優化：即時指標與趨勢分析
+  - 備份恢復管理：增量備份與災難恢復
+- **【核心新增】智能故障恢復系統**：
+  - L1-L4分級自動恢復策略（30秒-1小時）
+  - 多層故障檢測（系統/服務/業務層）
+  - 自動集群重平衡與負載分配
+  - 預測性維護與異常檢測
+- **【核心新增】企業級安全框架**：
+  - JWT + mTLS雙重認證機制
+  - 自動憑證輪換與生命週期管理
+  - 多層次API安全控制
+  - 完整審計日誌與異常檢測
+- 滾動更新與進度監控
 
-**Success Criteria**:
-- 400+ nodes with automated management
-- Complex custom visualizations created by users
-- Automated recovery handling 90% of common failures
+**驗收標準**：
+- 新節點自動被發現和註冊
+- 配置變更可部署到節點群組
+- **Indexer節點故障在30秒內自動檢測並開始恢復程序**
+- **90%的常見故障透過自動恢復系統處理，無需人工干預**
+- **所有Indexer管理操作透過統一API進行，支援程式化管理**
+- **存儲效能自動優化，冷熱數據遷移在非尖峰時間自動執行**
+- 所有通信採用自動輪換憑證加密
 
-### 9.4 Phase 4: Enterprise Scale and Intelligence (Months 10-12)
-**Objective**: Enterprise-grade scaling and intelligent automation
+#### 4.3.2 用戶管理與存取控制
+**優先級**：高
+**描述**：細粒度權限系統，支援多種認證方法
 
-**Key Features**:
-- AI-driven configuration optimization
-- Multi-datacenter deployment with disaster recovery
-- High-availability clustering with auto-scaling
-- Enterprise security and compliance features
-- Performance optimization for 10TB/day processing
-- Predictive maintenance and anomaly detection
+**需求**：
+- 多種認證方法：本地帳號、LDAP、OAuth2
+- 服務和節點級存取控制
+- 基於角色的權限管理
+- 基於索引的數據存取限制
+- 所有管理操作的審計日誌
 
-**Success Criteria**:
-- 500+ nodes at enterprise scale
-- Sub-second query performance at full scale
-- 99.9% platform availability achieved
-
----
-
-## 10. Risk Assessment and Mitigation
-
-### 10.1 Technical Risks
-
-#### 10.1.1 Complex D3.js Visualization Development
-- **Risk Level**: High
-- **Impact**: Development timeline delays, feature complexity
-- **Probability**: Medium
-- **Mitigation Strategies**:
-  - Implement in phases starting with basic functionality
-  - Allocate experienced D3.js developers
-  - Create prototypes early for validation
-  - Maintain fallback options for complex features
-
-#### 10.1.2 Large-Scale Real-Time Data Processing
-- **Risk Level**: Medium
-- **Impact**: Performance degradation, system instability
-- **Probability**: Medium
-- **Mitigation Strategies**:
-  - Comprehensive load testing throughout development
-  - Implement graduated performance tiers
-  - Design with horizontal scaling from start
-  - Establish performance monitoring and alerting
-
-#### 10.1.3 Multi-Data Source Integration Stability
-- **Risk Level**: Medium
-- **Impact**: Data inconsistency, integration failures
-- **Probability**: Medium
-- **Mitigation Strategies**:
-  - Build robust error handling and retry mechanisms
-  - Implement data quality monitoring
-  - Design with fault tolerance principles
-  - Create comprehensive integration testing suite
-
-#### 10.1.4 Distributed System Complexity
-- **Risk Level**: High
-- **Impact**: System reliability, maintenance complexity
-- **Probability**: Low
-- **Mitigation Strategies**:
-  - Follow proven distributed system patterns
-  - Implement comprehensive monitoring and observability
-  - Design with failure modes in mind
-  - Maintain detailed operational runbooks
-
-### 10.2 Business Risks
-
-#### 10.2.1 Requirements Evolution
-- **Risk Level**: Medium
-- **Impact**: Scope creep, timeline delays
-- **Probability**: High
-- **Mitigation Strategies**:
-  - Implement agile development methodology
-  - Regular stakeholder reviews and feedback sessions
-  - Modular architecture allowing for changes
-  - Clear change management process
-
-#### 10.2.2 User Adoption Challenges
-- **Risk Level**: Low
-- **Impact**: Reduced business value, user resistance
-- **Probability**: Low
-- **Mitigation Strategies**:
-  - Involve users throughout design process
-  - Provide comprehensive training and documentation
-  - Implement gradual rollout strategy
-  - Establish user feedback channels
-
-#### 10.2.3 Integration with Existing Systems
-- **Risk Level**: Medium
-- **Impact**: Deployment delays, data silos
-- **Probability**: Medium
-- **Mitigation Strategies**:
-  - Early integration planning and testing
-  - Flexible adapter architecture
-  - Phased integration approach
-  - Fallback to existing systems during transition
-
-### 10.3 Operational Risks
-
-#### 10.3.1 Resource Availability
-- **Risk Level**: Medium
-- **Impact**: Development delays, quality issues
-- **Probability**: Medium
-- **Mitigation Strategies**:
-  - Early resource planning and allocation
-  - Cross-training team members
-  - Vendor relationships for specialized skills
-  - Flexible staffing arrangements
-
-#### 10.3.2 Technology Dependencies
-- **Risk Level**: Low
-- **Impact**: Platform stability, upgrade challenges
-- **Probability**: Low
-- **Mitigation Strategies**:
-  - Choose mature, well-supported technologies
-  - Minimize vendor lock-in through abstraction
-  - Regular dependency updates and security patches
-  - Alternative technology evaluation
+**驗收標準**：
+- 用戶只能存取授權的數據和功能
+- 權限變更立即生效
+- 所有存取嘗試被記錄以確保合規
+- 與現有企業認證系統整合
 
 ---
 
-## Appendices
+## 5. 非功能性需求
 
-### Appendix A: Glossary
-- **Search Head**: Web interface and query coordination layer
-- **Indexer**: Data storage and search processing layer
-- **Forwarder**: Data collection and processing agents
-- **Widget**: Configurable visualization component
-- **Sourcetype**: Data classification for parsing and processing
-- **Index**: Data categorization for storage and access control
+### 5.1 效能需求
+- **查詢回應時間**：分散式數據的複雜查詢亞秒級回應
+- **數據處理能力**：10TB/天數據接收和處理能力
+- **並發用戶**：支援100+並發用戶
+- **儀表板載入**：複雜視覺化在5秒內載入
+- **即時更新**：狀態更新延遲小於5秒
 
-### Appendix B: Reference Architecture Diagrams
-[To be included based on technical specifications]
+### 5.2 可擴展性需求
+- **節點支援**：水平擴展至500+監控節點
+- **數據保留**：90+天歷史數據，可配置策略
+- **自動擴展**：基於負載的自動資源擴展
+- **多數據中心**：支援地理分散部署
 
-### Appendix C: API Specifications
-[To be developed during implementation phases]
+### 5.3 可靠性需求
+- **系統可用性**：99.9%正常運行時間SLA
+- **數據持久性**：99.999%數據保留保證
+- **容錯能力**：<1分鐘恢復時間的自動故障轉移
+- **備份與恢復**：4小時RPO、1小時RTO的自動備份
 
-### Appendix D: Security Requirements Detail
-[To be expanded based on enterprise security policies]
+### 5.4 安全需求
+- **數據加密**：所有通信採用TLS 1.3，靜態數據採用AES-256
+- **認證**：支援多因素認證
+- **授權**：細粒度存取控制，具備審計追蹤
+- **合規性**：支援安全合規框架（SOC 2、ISO 27001）
+
+### 5.5 可用性需求
+- **介面**：直觀的Web介面，需要最少培訓
+- **無障礙性**：WCAG 2.1 AA合規
+- **行動支援**：平板和手機的響應式設計
+- **文件**：完整的用戶指南和API文件
 
 ---
 
-**Document Control**
-- **Version**: 1.0
-- **Last Updated**: August 3, 2024
-- **Next Review**: September 3, 2024
-- **Approval**: [Pending stakeholder review]
+## 6. 用戶體驗需求
+
+### 6.1 介面設計原則
+- **清晰性**：簡潔明了的介面，清晰的視覺層次
+- **一致性**：所有模組的一致設計模式
+- **效率性**：最少點擊完成常見任務
+- **回饋性**：清晰的確認和錯誤訊息
+- **靈活性**：可自定義介面以匹配用戶偏好
+
+### 6.2 關鍵用戶旅程
+
+#### 6.2.1 儀表板建立旅程
+1. 用戶從主選單選擇「建立儀表板」
+2. 系統展示具分類的組件圖庫
+3. 用戶拖拉組件到畫布，即時預覽
+4. 用戶透過視覺化映射器配置數據源
+5. 用戶保存儀表板並設定分享選項
+6. 儀表板立即對授權用戶可用
+
+#### 6.2.2 事件回應旅程
+1. 系統檢測異常並觸發告警
+2. 用戶透過偏好通道收到通知
+3. 用戶點擊告警連結開啟相關儀表板
+4. 系統突出顯示受影響的服務和依賴關係
+5. 用戶使用深入分析能力進行調查
+6. 用戶記錄解決方案並標記事件已關閉
+
+### 6.3 響應式設計需求
+- **桌面**：大螢幕優化的全功能介面
+- **平板**：觸控優化介面，具備關鍵功能
+- **手機**：基本監控和告警管理能力
+
+---
+
+## 7. 技術需求與架構
+
+### 7.1 架構概述
+**模式**：分散式雲原生架構（Splunk風格），具備中央化管理
+
+### 7.2 核心組件
+
+#### 7.2.1 Search Head節點
+- **技術**：Rails 8應用伺服器搭配Hotwire
+- **職責**：用戶介面、查詢協調、結果聚合
+- **部署**：2-3實例，負載平衡
+- **資源**：每實例4 CPU、8GB RAM、100GB SSD
+
+#### 7.2.2 Indexer節點（強化管理層）
+- **技術**：VictoriaMetrics + ClickHouse集群 + **管理API**
+- **職責**：
+  - 數據存儲、索引和查詢處理
+  - **智能存儲管理**：動態冷熱數據分層與自動遷移
+  - **集群健康管理**：即時監控與自動故障恢復
+  - **效能優化**：查詢路由、緩存管理、索引優化
+  - **企業級安全**：mTLS認證、審計日誌、權限控制
+- **部署**：3-6實例，分片和**自動恢復**
+- **資源**：每實例8 CPU、32GB RAM、1TB SSD + 5TB HDD
+- **【新增】管理API**：
+  - **連接埠**：8082（HTTP REST API）
+  - **認證**：JWT + mTLS雙重認證
+  - **功能**：存儲配置、集群管理、效能監控、備份恢復
+
+#### 7.2.3 Heavy Forwarder節點
+- **技術**：Kafka + 串流處理服務
+- **職責**：複雜數據處理和轉換
+- **部署**：2-4實例
+- **資源**：每實例4 CPU、16GB RAM、200GB SSD
+
+#### 7.2.4 Universal Forwarder節點
+- **技術**：Fluent Bit + Node Exporter + Telegraf
+- **職責**：輕量級數據收集
+- **部署**：DaemonSet（每個監控節點一個）
+- **資源**：每實例0.5 CPU、1GB RAM、10GB存儲
+
+### 7.3 數據架構
+- **時間序列數據**：VictoriaMetrics，自動分片
+- **日誌數據**：ClickHouse，分散式表和副本
+- **配置數據**：PostgreSQL搭配Rails Active Record
+- **緩存層**：Redis用於會話和查詢緩存
+- **訊息佇列**：Kafka用於可靠數據串流
+
+### 7.4 整合需求
+- **APIs**：RESTful APIs，搭配OpenAPI文件
+- **協議**：HTTP/HTTPS、gRPC、Kafka協議、SNMP
+- **數據格式**：JSON、Prometheus exposition格式、Syslog
+- **認證**：JWT令牌，自動輪換
+
+---
+
+## 8. 成功指標與KPI
+
+### 8.1 技術KPI
+- **系統效能**：99.9%可用性，<1秒查詢回應時間
+- **數據處理**：10TB/天吞吐量，<5秒延遲
+- **可擴展性**：支援500+節點，線性效能擴展
+- **資源效率**：每監控節點<10% CPU/記憶體開銷
+
+### 8.2 業務KPI
+- **營運效率**：MTTR（平均恢復時間）減少50%
+- **成本節約**：營運開銷減少30%
+- **用戶滿意度**：季度調查90%+用戶滿意度
+- **採用率**：6個月內100%關鍵服務覆蓋
+
+### 8.3 產品KPI
+- **功能使用率**：80%+用戶主動使用自定義儀表板
+- **數據品質**：99.9%數據接收成功率
+- **告警有效性**：關鍵告警<5%誤報率
+- **價值實現時間**：新用戶在2小時內具備生產力
+
+---
+
+## 9. 發布規劃與里程碑
+
+### 9.1 第一階段：基礎架構與核心管理（第1-3個月）
+**目標**：建立基本分散式架構，具備中央化管理能力
+
+**關鍵功能**：
+- Universal Forwarder部署，基本數據收集
+- 基本Indexer集群，搭配VictoriaMetrics + ClickHouse
+- Search Head，Rails 8基礎架構和Indexer整合
+- 節點註冊和認證系統
+- **Indexer管理API**，具備健康監控
+- TLS加密和憑證管理
+- 基本ECharts圖表和簡單服務監控
+
+**成功標準**：
+- 50+節點成功監控
+- 基本儀表板功能運作
+- 所有組件安全通信
+
+### 9.2 第二階段：中央化管理與視覺化（第4-6個月）
+**目標**：實施全面節點管理和基本視覺化工具
+
+**關鍵功能**：
+- Heavy Forwarder節點，搭配Kafka處理
+- Indexer集群擴展，分片和複製
+- 中央管理控制台，節點配置
+- 基於群組的管理，環境/地理分組
+- **Indexer存儲管理API**：
+  - 動態存儲配置API
+  - 索引生命週期管理
+  - 查詢效能監控
+  - 自動數據遷移
+- JSON驅動渲染引擎
+- 基本D3.js工業圖表和ECharts自定義
+
+**成功標準**：
+- 200+節點統一管理
+- 用戶建立自定義儀表板
+- 自動存儲分層運作
+
+### 9.3 第三階段：進階管理與視覺化編輯器（第7-9個月）
+**目標**：進階配置管理和複雜視覺化工具
+
+**關鍵功能**：
+- 多層級配置繼承和版本控制
+- 滾動更新批次操作
+- 自動健康監控和告警
+- 跨分散式Search Head查詢協調
+- **智能故障恢復系統**：
+  - 多層故障檢測引擎（L1-L4故障等級）
+  - 智能恢復策略執行（30秒-1小時不同等級）
+  - 集群重平衡API
+  - 備份恢復管理
+  - 預測性維護與異常檢測
+- 完整JSON配置系統，具備範本
+- 工業流程和網路拓撲視覺化編輯器
+- 系統服務編輯器，搭配HIS範本
+- 進階數據源映射介面
+
+**成功標準**：
+- 400+節點自動化管理
+- 用戶建立複雜自定義視覺化
+- 自動恢復處理90%常見故障
+
+### 9.4 第四階段：企業級擴展與智能化（第10-12個月）
+**目標**：企業級擴展和智能自動化
+
+**關鍵功能**：
+- AI驅動配置優化
+- 多數據中心部署，災難恢復
+- 高可用性集群，自動擴縮容
+- 企業安全和合規功能
+- 10TB/天處理能力效能優化
+- 預測性維護和異常檢測
+
+**成功標準**：
+- 500+節點企業級規模
+- 全規模亞秒級查詢效能
+- 實現99.9%平台可用性
+
+---
+
+## 10. 風險評估與緩解
+
+### 10.1 技術風險
+
+#### 10.1.1 複雜D3.js視覺化開發
+- **風險等級**：高
+- **影響**：開發時程延遲、功能複雜性
+- **機率**：中
+- **緩解策略**：
+  - 從基本功能開始階段性實施
+  - 配置有經驗的D3.js開發人員
+  - 早期建立原型進行驗證
+  - 維護複雜功能的回退選項
+
+#### 10.1.2 大規模即時數據處理
+- **風險等級**：中
+- **影響**：效能降級、系統不穩定
+- **機率**：中
+- **緩解策略**：
+  - 整個開發過程進行全面負載測試
+  - 實施分級效能層級
+  - 從一開始就設計水平擴展
+  - 建立效能監控和告警
+
+#### 10.1.3 分散式系統複雜性
+- **風險等級**：高
+- **影響**：系統可靠性、維護複雜性
+- **機率**：低
+- **緩解策略**：
+  - 遵循經過驗證的分散式系統模式
+  - 實施全面監控和可觀察性
+  - 設計時考慮故障模式
+  - 維護詳細的營運手冊
+
+### 10.2 業務風險
+
+#### 10.2.1 需求演變
+- **風險等級**：中
+- **影響**：範圍蔓延、時程延遲
+- **機率**：高
+- **緩解策略**：
+  - 實施敏捷開發方法論
+  - 定期利害關係人審查和回饋會議
+  - 允許變更的模組化架構
+  - 明確的變更管理流程
+
+#### 10.2.2 用戶採用挑戰
+- **風險等級**：低
+- **影響**：業務價值降低、用戶阻力
+- **機率**：低
+- **緩解策略**：
+  - 整個設計過程讓用戶參與
+  - 提供全面培訓和文件
+  - 實施漸進式推出策略
+  - 建立用戶回饋通道
+
+### 10.3 營運風險
+
+#### 10.3.1 資源可用性
+- **風險等級**：中
+- **影響**：開發延遲、品質問題
+- **機率**：中
+- **緩解策略**：
+  - 早期資源規劃和配置
+  - 團隊成員交叉培訓
+  - 專業技能的供應商關係
+  - 靈活的人員配置安排
+
+---
+
+## 附錄
+
+### 附錄A：專有名詞
+- **Search Head**：Web介面和查詢協調層
+- **Indexer**：數據存儲和搜尋處理層
+- **Forwarder**：數據收集和處理代理
+- **Widget**：可配置的視覺化組件
+- **Sourcetype**：用於解析和處理的數據分類
+- **Index**：用於存儲和存取控制的數據分類
+
+### 附錄B：參考架構圖
+[將根據技術規格包含]
+
+### 附錄C：API規格
+[將在實施階段開發]
+
+### 附錄D：安全需求詳述
+[將根據企業安全政策擴展]
+
+---
+
+**文件控制**
+- **版本**：2.0
+- **最後更新**：2024年8月3日
+- **下次審查**：2024年9月3日
+- **核准**：[待利害關係人審查]
 
 🤖 Generated with [Claude Code](https://claude.ai/code)
 
